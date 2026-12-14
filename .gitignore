@@ -1,0 +1,24 @@
+# Environment & secrets
+.env
+.env.local
+backend/appsettings.Development.json
+
+# .NET / C#
+backend/bin/
+backend/obj/
+*.user
+.vs/
+
+# Python
+ml-service/.venv/
+**/__pycache__/
+*.pyc
+*.pkl
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
