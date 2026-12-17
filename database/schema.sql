@@ -25,6 +25,7 @@ CREATE TABLE corporate_buyers (
     company_name     VARCHAR(200) NOT NULL,
     kra_pin          VARCHAR(20) NOT NULL UNIQUE,
     industry_sector  VARCHAR(100) NOT NULL,
+    payment_terms_days INTEGER NOT NULL DEFAULT 30 CHECK (payment_terms_days BETWEEN 1 AND 180),
     avg_delay_days   NUMERIC(6, 2) NOT NULL DEFAULT 0.00,
     settled_count    INTEGER NOT NULL DEFAULT 0 CHECK (settled_count >= 0),
     created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()

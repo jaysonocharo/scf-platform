@@ -103,6 +103,9 @@ public class BuyersController(AppDbContext db) : ControllerBase
         buyer.KraPin = normalizedPin;
         buyer.IndustrySector = request.IndustrySector.Trim();
 
+        if (request.PaymentTermsDays.HasValue)
+            buyer.PaymentTermsDays = request.PaymentTermsDays.Value;
+
         if (request.AvgDelayDays.HasValue)
             buyer.AvgDelayDays = Math.Round(request.AvgDelayDays.Value, 2);
 
@@ -120,6 +123,7 @@ public class BuyersController(AppDbContext db) : ControllerBase
             b.CompanyName,
             b.KraPin,
             b.IndustrySector,
+            b.PaymentTermsDays,
             b.AvgDelayDays,
             b.SettledCount,
             b.CreatedAt);

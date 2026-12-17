@@ -18,6 +18,13 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<TokenService>();
 
+builder.Services.AddHttpClient<MlServiceClient>(client =>
+{
+    var baseUrl = builder.Configuration["MlService:BaseUrl"] ?? "http://127.0.0.1:8000";
+    client.BaseAddress = new Uri(baseUrl);
+    client.Timeout = TimeSpan.FromSeconds(30);
+});
+
 var jwt = builder.Configuration.GetSection("JwtSettings");
 var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt["Key"]!));
 

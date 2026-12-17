@@ -25,6 +25,9 @@ public class CorporateBuyer
     [Column("industry_sector")]
     public string IndustrySector { get; set; } = string.Empty;
 
+    [Column("payment_terms_days")]
+    public int PaymentTermsDays { get; set; } = 30;
+
     [Column("avg_delay_days", TypeName = "numeric(6,2)")]
     public decimal AvgDelayDays { get; set; } = 0.00m;
 
